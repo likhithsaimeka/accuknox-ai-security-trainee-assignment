@@ -1,0 +1,5 @@
+requests
+matplotlib
+pytest
+# macOS's built-in Python 3.9 uses LibreSSL, and urllib3 2.x prints a warning about it on every run
+urllib3<2
