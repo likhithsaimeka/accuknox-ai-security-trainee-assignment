@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+.vscode/
+.idea/
+
+# databases are created when the scripts run, so they don't belong in git
+*.db
+.pytest_cache/
