@@ -47,7 +47,7 @@ They also let us **filter** the results, for example "closest matches, but only 
 **My choice: pgvector.**
 
 - It runs inside the PostgreSQL that we already have, on our own servers. There is nothing new to set up or secure.
-- Every row has a `client_id`, so every search filters by client. I can also join the matches with our devices and files tables using normal SQL. I have kept client data separate in Postgres before, on a multi-tenant platform at Cycops (60 tables).
+- Every row has a `client_id`, so every search filters by client. I can also join the matches with our devices and files tables using normal SQL. I have kept client data separate in Postgres before, on a multi-tenant platform at Cycops (60 tables). There we used row-level security, and I would turn it on here too. Then, even if a query forgets the `client_id` filter, the database itself only returns that client's rows.
 - 10 million vectors is fine for pgvector with an HNSW index.
 
 A search would look like this (`<=>` is the cosine distance operator in pgvector):
