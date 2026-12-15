@@ -49,16 +49,19 @@ def clean_scores(records):
         if score is None:
             print(f"  skipped {name}: no score")
             continue
-        if isinstance(score, str):
+        came_as_text = isinstance(score, str)
+        if came_as_text:
             try:
                 score = float(score)    # a number sent as text, like "88"
-                print(f"  note {name}: score came as text, used it as {score:g}")
             except ValueError:
                 print(f"  skipped {name}: score is not a number ({score!r})")
                 continue
-        if score < 0 or score > 100:
+        # float("nan") works in Python, but nan fails this check, so it is skipped here too
+        if not 0 <= score <= 100:
             print(f"  skipped {name}: score {score} is not between 0 and 100")
             continue
+        if came_as_text:
+            print(f"  note {name}: score came as text, used it as {score:g}")
 
         names.append(name)
         scores.append(score)
